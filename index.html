@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>СТАКАН · Ночная сессия</title>
+<meta name="description" content="Разведите заявки по стакану за минимум ходов. Двадцать головоломок в ночном поезде.">
+<meta name="theme-color" content="#070e19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307111e'/%3E%3Cpath d='M6 6h19l-2 20H9z' fill='%23ffbd6a'/%3E%3Cpath d='M10 10h11l-1 6h-9z' fill='%2307111e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body,html{width:100%;height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:#050b14;color:#fff4db}
+body,#wait,#rotate{display:flex;align-items:center;justify-content:center;flex-direction:column}
+canvas{display:block;width:min(100vw,177.778vh);height:min(56.25vw,100vh);outline:0;touch-action:none;user-select:none}
+#wait,#rotate{position:fixed;inset:0;background:#07101e;font-family:Arial,sans-serif}
+#wait b{font-size:clamp(36px,7vw,86px);font-weight:900;letter-spacing:.04em}
+#wait span,#rotate{font:15px monospace;letter-spacing:.08em;text-align:center;padding:20px;line-height:1.55}
+#wait span{color:#ffbd6a}
+.track{height:4px;width:min(300px,60vw);margin:18px 0;background:#1a293b}
+#meter{height:4px;background:#67e5c4;width:0;transition:width .24s}
+#rotate{display:none}@media (orientation:portrait) and (max-width:950px){#rotate{display:flex}}
+</style></head>
+<body><canvas id="game" tabindex="0" aria-label="СТАКАН — ночная биржевая головоломка"></canvas>
+<section id="wait"><b>СТАКАН</b><div class="track"><div id="meter"></div></div><span id="status">Открываем сессию…</span></section>
+<div id="rotate">Поверните устройство горизонтально,<br>чтобы видеть всё поле</div>
+<script>
+const cv=document.getElementById('game'), msg=document.getElementById('status');
+function fail(err){console.error(err);msg.textContent=location.protocol==='file:'?'Для запуска нужен веб-сервер. Откройте игру через GitHub Pages или localhost.':'Не удалось запустить игру. Проверьте WebGL 2 и обновите страницу.'}
+const s=document.createElement('script');s.src='Build/WebGL.loader.js';s.onerror=fail;
+s.onload=()=>createUnityInstance(cv,{
+dataUrl:"Build/WebGL.data",
+frameworkUrl:"Build/WebGL.framework.js",codeUrl:"Build/WebGL.wasm",streamingAssetsUrl:"StreamingAssets",
+companyName:"Night Compartment",productName:"STAKAN",productVersion:"1.0.0",autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(devicePixelRatio||1,2)
+},p=>{document.getElementById('meter').style.width=(p*100)+'%';msg.textContent="Открываем сессию  ·  "+Math.round(p*100)+"%"}).then(()=>{document.getElementById('wait').remove();cv.focus()}).catch(fail);document.body.appendChild(s);
+cv.oncontextmenu=e=>e.preventDefault();
+</script></body></html>
